@@ -21,12 +21,12 @@ app.get("/health", (_req, res) => {
   res.status(200).json({ status: "ok" });
 });
 
-app.use("/auth", authRoutes);
-app.use("/users", userRoutes);
-app.use("/fish", fishRoutes);
-app.use("/articles", articleRoutes);
-app.use("/", messageRoutes);
-app.use("/admin", adminRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/fish", fishRoutes);
+app.use("/api/articles", articleRoutes);
+app.use("/api", messageRoutes);
+app.use("/api/admin", adminRoutes);
 
 const port = process.env.PORT ? Number(process.env.PORT) : 3000;
 app.listen(port, () => {
